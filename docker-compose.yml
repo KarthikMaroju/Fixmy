@@ -22,7 +22,8 @@ services:
     build: ./backend
     restart: unless-stopped
     env_file:
-      - .env
+      - path: .env
+        required: false
     environment:
       DATABASE_URL: ${DATABASE_URL:-mysql+pymysql://fixmy:fixmy-local-password@db:3306/fixmy}
       SECRET_KEY: ${SECRET_KEY:-local-development-secret-change-me}
@@ -36,6 +37,9 @@ services:
   frontend:
     build: ./frontend
     restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
     environment:
       VITE_API_URL: ${VITE_API_URL:-http://localhost:8000}
     ports:
